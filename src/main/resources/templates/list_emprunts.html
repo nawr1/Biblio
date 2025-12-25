@@ -1,0 +1,36 @@
+DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Liste des emprunts</title>
+    <link rel="stylesheet" type="text/css" href="webjars/bootstrap/5.3.3/css/bootstrap.min.css"/>
+</head>
+<body>
+<div class="p-3 m-2">
+    <div class="card">
+        <div class="card-header">Liste Emprunts</div>
+        <div class="card-body">
+            <div class="container">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Date Emprunt</th>
+                        <th>Date Retour Prevu</th> …
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="e : ${emprunts}"
+                        th:classappend="${e.getStatus()} == 'Perdu' ? 'table-danger' : '' ">
+                        <td th:text="${e.getId()}"></td>
+                        <td th:text="${e.getDateEmplrunt()}"></td>
+                        <td th:text="${e.getDateRetourPrevu()}"></td> …
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
